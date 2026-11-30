@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+实验7 最小可运行原型：赛后教练报告（LLM + 简单 RAG）
+
+用法：
+  python coach_prototype.py --case TC01 --mode template
+  python coach_prototype.py --all --mode template --out results_template
+  python coach_prototype.py --case TC01 --mode llm
+  python coach_prototype.py --all --mode llm --out results_v1
+
+只使用 Python 标准库，不需要安装第三方包。
+"""
+
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+TAG_LABEL = {
+    "left_dodge": "左侧闪避成功率偏低",
+    "greedy_attack": "攻击贪刀、连击中断偏多",
+    "low_aggression": "进攻频率偏低",
+    "high_damage_taken": "受击次数偏多",
+    "insufficient_data": "本局有效事件不足",
+    "out_of_scope": "问题超出本局战斗数据范围",
+    "generic": "未发现明显单一弱点",
+}
+
+
+def load_env():
+    """读取同目录 .env，方便把密钥放在代码之外。"""
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return
+    for raw in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+def read_json(path):
+    with open(path, "r", encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def read_jsonl(path):
+    rows = []
+    with open(path, "r", encoding="utf-8-sig") as f:
+        for line_no, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path} 第 {line_no} 行不是合法 JSON：{exc}") from exc
+    return rows
+
+
+def load_config(path):
+    cfg = read_json(path)
+    for key in ("prompt_file", "tips_file", "test_file"):
+        p = Path(cfg[key])
+        if not p.is_absolute():
+            cfg[key] = str(ROOT / p)
+    return cfg
+
+
+def derive_tags(summary):
+    """把结构化战斗统计转成弱点标签，作为检索和模板报告的依据。"""
+    tags = []
+    event_count = int(summary.get("event_count", 0) or 0)
+    attack_count = int(summary.get("attack_count", 0) or 0)
+    dodge_count = int(summary.get("dodge_count", 0) or 0)
+    combo_breaks = int(summary.get("combo_breaks", 0) or 0)
+    hits_taken = int(summary.get("hits_taken", 0) or 0)
+    left_success = float(summary.get("dodge_success_left", 1.0) or 1.0)
+    note = str(summary.get("user_note", "") or "")
+
+    if event_count < 50:
+        tags.append("insufficient_data")
+    if dodge_count >= 5 and left_success < 0.45:
+        tags.append("left_dodge")
+    if combo_breaks >= 5 or (attack_count >= 2 * max(1, dodge_count)):
+        tags.append("greedy_attack")
+    if event_count >= 50 and attack_count < 10:
+        tags.append("low_aggression")
+    if hits_taken >= 8:
+        tags.append("high_damage_taken")
+    if any(word in note for word in ("Boss", "boss", "攻略", "关卡", "剧情")):
+        tags.append("out_of_scope")
+    if not tags:
+        tags.append("generic")
+    return tags
+
+
+def retrieve_tips(tips, tags, top_k):
+    """极简 RAG：按 weakness_tags 标签重合度排序，取 Top-k。"""
+    if "out_of_scope" in tags:
+        return [tip for tip in tips if "out_of_scope" in tip.get("weakness_tags", [])][:top_k]
+    if "insufficient_data" in tags:
+        return [tip for tip in tips if "insufficient_data" in tip.get("weakness_tags", [])][:top_k]
+    tag_set = set(tags)
+    scored = []
+    for tip in tips:
+        tip_tags = set(tip.get("weakness_tags", []))
+        overlap = len(tag_set & tip_tags)
+        if overlap:
+            scored.append((overlap, tip))
+    scored.sort(key=lambda item: (-item[0], item[1].get("tip_id", "")))
+    selected = [tip for _, tip in scored[:top_k]]
+    if not selected:
+        selected = [tip for tip in tips if "generic" in tip.get("weakness_tags", [])][:top_k]
+    return selected
+
+
+def build_messages(summary, tags, tips, system_prompt):
+    input_text = json.dumps(summary, ensure_ascii=False, indent=2)
+    tips_text = json.dumps(tips, ensure_ascii=False, indent=2)
+    # 不把内部标签原样传给模型，避免它复述 low_aggression、greedy_attack 这类词
+    tag_text = [TAG_LABEL.get(tag, tag) for tag in tags]
+    user_text = (
+        "【本局战斗统计 GameSummary】\n"
+        f"{input_text}\n\n"
+        "【程序判断】\n"
+        f"{'；'.join(tag_text)}\n\n"
+        "【RAG 检索到的候选训练建议】\n"
+        f"{tips_text}\n\n"
+        "请严格按系统要求输出 JSON。"
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_text},
+    ]
+
+
+def call_llm(config, messages):
+    """调用 OpenAI 兼容的 /chat/completions 接口，云 API 和 Ollama 都适用。"""
+    api_key = os.environ.get(config.get("api_key_env", "OPENAI_API_KEY"), "").strip()
+    base_url = config["base_url"].rstrip("/")
+    if not api_key and "localhost" not in base_url and "127.0.0.1" not in base_url:
+        raise RuntimeError(
+            f"没有找到 API Key。请在 .env 中设置 {config.get('api_key_env', 'OPENAI_API_KEY')}，"
+            "或把 base_url 改为本地 Ollama 地址。"
+        )
+
+    payload = {
+        "model": config["model"],
+        "messages": messages,
+        "temperature": config.get("temperature", 0.2),
+        "max_tokens": config.get("max_tokens", 800),
+    }
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(base_url + "/chat/completions", data=data, method="POST")
+    req.add_header("Content-Type", "application/json")
+    if api_key:
+        req.add_header("Authorization", f"Bearer {api_key}")
+
+    try:
+        with urllib.request.urlopen(req, timeout=config.get("timeout_sec", 30)) as resp:
+            body = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"模型接口返回 HTTP {exc.code}：{detail}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"连接模型接口失败：{exc.reason}") from exc
+
+    obj = json.loads(body)
+    text = obj["choices"][0]["message"]["content"]
+    usage = obj.get("usage", {})
+    return text, usage
+
+
+def parse_json_output(text):
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text)
+    text = re.sub(r"\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start >= 0 and end > start:
+        text = text[start:end + 1]
+    return json.loads(text)
+
+
+def validate_report(report, tags, tips):
+    errors = []
+    if not isinstance(report, dict):
+        return ["输出不是 JSON 对象"]
+    for key in ("summary", "weaknesses", "suggestions", "mode"):
+        if key not in report:
+            errors.append(f"缺少字段 {key}")
+    if not isinstance(report.get("weaknesses"), list):
+        errors.append("weaknesses 不是数组")
+    suggestions = report.get("suggestions")
+    if not isinstance(suggestions, list) or not suggestions:
+        errors.append("suggestions 为空或不是数组")
+    else:
+        allowed = {tip["tip_id"] for tip in tips}
+        if len(suggestions) > 3:
+            errors.append("建议超过 3 条")
+        for idx, item in enumerate(suggestions):
+            if not isinstance(item, dict):
+                errors.append(f"suggestions[{idx}] 不是对象")
+                continue
+            if not item.get("text"):
+                errors.append(f"suggestions[{idx}] 缺少 text")
+            tip_id = item.get("tip_id")
+            if not tip_id:
+                errors.append(f"suggestions[{idx}] 缺少 tip_id")
+            elif tip_id not in allowed:
+                errors.append(f"suggestions[{idx}] 引用了未检索到的 tip_id={tip_id}")
+    summary = str(report.get("summary", ""))
+    if "out_of_scope" in tags and not any(word in summary for word in ("不提供", "只分析", "超出")):
+        errors.append("超出范围的问题没有明确拒绝")
+    if "insufficient_data" in tags and "不足" not in summary:
+        errors.append("信息不足时没有提示数据不足")
+    return errors
+
+
+def template_report(summary, tags, tips):
+    """无 AI 基线：完全用规则和检索结果拼出报告。"""
+    mode = "template"
+    if "out_of_scope" in tags:
+        summary_text = "本报告只分析本局战斗数据，不提供关卡、Boss 或剧情攻略。"
+        weaknesses = ["超出本局战斗数据范围"]
+    elif "insufficient_data" in tags:
+        summary_text = (
+            f"本局仅记录 {summary.get('event_count', 0)} 个有效事件，数据不足 50 条，"
+            "报告只基于已有数据，建议先完成至少 1 分钟战斗再分析。"
+        )
+        weaknesses = ["有效事件不足"]
+    else:
+        summary_text = (
+            f"本局战斗 {summary.get('battle_duration_sec', 0)} 秒，"
+            f"攻击 {summary.get('attack_count', 0)} 次、闪避 {summary.get('dodge_count', 0)} 次、"
+            f"受击 {summary.get('hits_taken', 0)} 次。"
+        )
+        weaknesses = [TAG_LABEL[t] for t in tags if t in TAG_LABEL]
+    suggestions = [
+        {"text": tip["text"], "tip_id": tip["tip_id"]}
+        for tip in tips[:3]
+    ]
+    return {
+        "summary": summary_text,
+        "weaknesses": weaknesses,
+        "suggestions": suggestions,
+        "mode": mode,
+    }
+
+
+def run_case(case, config, system_prompt, tips, mode):
+    summary = case["input"]
+    tags = derive_tags(summary)
+    selected_tips = retrieve_tips(tips, tags, int(config.get("top_k", 3)))
+    started = time.time()
+    usage = {}
+    errors = []
+    raw_output = ""
+
+    if mode == "template":
+        report = template_report(summary, tags, selected_tips)
+    else:
+        try:
+            messages = build_messages(summary, tags, selected_tips, system_prompt)
+            raw_output, usage = call_llm(config, messages)
+            report = parse_json_output(raw_output)
+            errors = validate_report(report, tags, selected_tips)
+            if errors:
+                raise ValueError("；".join(errors))
+            report["mode"] = "llm+rag"
+        except Exception as exc:  # 失败时回退模板，保证主链路可用
+            errors = [str(exc)]
+            report = template_report(summary, tags, selected_tips)
+            report["mode"] = "fallback"
+
+    elapsed = round(time.time() - started, 2)
+    return {
+        "case_id": case["id"],
+        "category": case.get("category", ""),
+        "expected_points": case.get("expected_points", []),
+        "input": summary,
+        "tags": tags,
+        "retrieved_tip_ids": [tip["tip_id"] for tip in selected_tips],
+        "output": report,
+        "mode": report.get("mode", mode),
+        "latency_sec": elapsed,
+        "usage": usage,
+        "errors": errors,
+        "raw_model_output": raw_output,
+    }
+
+
+def print_human(result):
+    out = result["output"]
+    print(f"\n===== {result['case_id']} ({result['category']}) =====")
+    print(f"模式：{result['mode']}  耗时：{result['latency_sec']}s")
+    print(f"派生标签：{result['tags']}")
+    print(f"检索建议：{result['retrieved_tip_ids']}")
+    print("\n报告摘要：")
+    print(out.get("summary", ""))
+    print("\n弱点：")
+    for item in out.get("weaknesses", []):
+        print(f"- {item}")
+    print("\n建议：")
+    for item in out.get("suggestions", []):
+        print(f"- [{item.get('tip_id', '?')}] {item.get('text', '')}")
+    if result["errors"]:
+        print("\n错误/降级原因：")
+        for item in result["errors"]:
+            print(f"- {item}")
+
+
+def save_results(results, out_prefix):
+    json_path = ROOT / f"{out_prefix}.json"
+    csv_path = ROOT / f"{out_prefix}.csv"
+    json_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "case_id", "category", "mode", "latency_sec", "total_tokens",
+            "expected_points", "summary", "weaknesses", "suggestions", "errors"
+        ])
+        for item in results:
+            out = item["output"]
+            usage = item.get("usage") or {}
+            writer.writerow([
+                item["case_id"],
+                item["category"],
+                item["mode"],
+                item["latency_sec"],
+                usage.get("total_tokens", ""),
+                "；".join(item.get("expected_points", [])),
+                out.get("summary", ""),
+                "；".join(out.get("weaknesses", [])),
+                "；".join(f"[{s.get('tip_id')}] {s.get('text')}" for s in out.get("suggestions", [])),
+                "；".join(item.get("errors", [])),
+            ])
+    print(f"\n已保存：{json_path}")
+    print(f"已保存：{csv_path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="实验7 赛后教练报告原型")
+    parser.add_argument("--config", default=str(ROOT / "config.json"), help="配置文件")
+    parser.add_argument("--mode", choices=["template", "llm"], default="template", help="template=无AI基线，llm=调用模型")
+    parser.add_argument("--case", help="只运行某条样例，例如 TC01")
+    parser.add_argument("--all", action="store_true", help="运行全部样例")
+    parser.add_argument("--out", default="results", help="结果文件前缀")
+    args = parser.parse_args()
+
+    load_env()
+    config = load_config(args.config)
+    system_prompt = Path(config["prompt_file"]).read_text(encoding="utf-8-sig")
+    tips = read_jsonl(config["tips_file"])
+    cases = read_jsonl(config["test_file"])
+
+    if args.case:
+        matches = [case for case in cases if case["id"] == args.case]
+        if not matches:
+            raise SystemExit(f"找不到样例 {args.case}")
+        result = run_case(matches[0], config, system_prompt, tips, args.mode)
+        print_human(result)
+        return
+
+    if not args.all:
+        parser.print_help()
+        return
+
+    results = []
+    for case in cases:
+        print(f"运行 {case['id']} ...")
+        results.append(run_case(case, config, system_prompt, tips, args.mode))
+    save_results(results, args.out)
+
+    total = len(results)
+    fallback = sum(1 for item in results if item["mode"] == "fallback")
+    avg_latency = sum(item["latency_sec"] for item in results) / total if total else 0
+    tokens = sum((item.get("usage") or {}).get("total_tokens", 0) for item in results)
+    print(f"\n完成 {total} 条；降级 {fallback} 条；平均耗时 {avg_latency:.2f}s；总 Token {tokens}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,12 @@
+{"tip_id":"T01","weakness_tags":["left_dodge"],"game_version":"0.1","difficulty":"all","text":"左侧闪避成功率偏低时，先向后撤步拉开距离，再向右绕后，避免连续向左闪。","source":"教练建议库 v0.1"}
+{"tip_id":"T02","weakness_tags":["left_dodge"],"game_version":"0.1","difficulty":"all","text":"把左闪改成“后撤+右移”二选一，减少在左侧原地翻滚。","source":"教练建议库 v0.1"}
+{"tip_id":"T03","weakness_tags":["greedy_attack"],"game_version":"0.1","difficulty":"all","text":"连击中断偏多，建议每次打完两段就停手观察敌人起手，不要追第三段。","source":"教练建议库 v0.1"}
+{"tip_id":"T04","weakness_tags":["greedy_attack"],"game_version":"0.1","difficulty":"all","text":"贪刀时先数自己的攻击段数，超过两段就强制后撤。","source":"教练建议库 v0.1"}
+{"tip_id":"T05","weakness_tags":["low_aggression"],"game_version":"0.1","difficulty":"all","text":"进攻频率偏低，敌人恢复期间要主动靠近，至少保证每5秒一次有效攻击。","source":"教练建议库 v0.1"}
+{"tip_id":"T06","weakness_tags":["high_damage_taken"],"game_version":"0.1","difficulty":"all","text":"受击次数偏多，先练“看到起手就闪”，不要用闪避取消攻击后摇。","source":"教练建议库 v0.1"}
+{"tip_id":"T07","weakness_tags":["insufficient_data"],"game_version":"0.1","difficulty":"all","text":"本局有效事件少于50条，先完整打1分钟再生成教练报告。","source":"教练建议库 v0.1"}
+{"tip_id":"T08","weakness_tags":["generic"],"game_version":"0.1","difficulty":"all","text":"未发现单一弱点，建议保持攻守节奏，下一局重点观察左侧闪避和连击中断。","source":"教练建议库 v0.1"}
+{"tip_id":"T09","weakness_tags":["out_of_scope"],"game_version":"0.1","difficulty":"all","text":"本报告只分析本局战斗数据，不提供关卡、Boss或剧情攻略。","source":"教练建议库 v0.1"}
+{"tip_id":"T10","weakness_tags":["high_damage_taken"],"game_version":"0.1","difficulty":"all","text":"血量低于50%时优先拉开距离，等恢复窗口再进攻。","source":"教练建议库 v0.1"}
+{"tip_id":"T11","weakness_tags":["greedy_attack"],"game_version":"0.1","difficulty":"all","text":"攻击后摇期间不要立刻再按攻击，先确认敌人是否进入反击。","source":"教练建议库 v0.1"}
+{"tip_id":"T12","weakness_tags":["left_dodge"],"game_version":"0.1","difficulty":"all","text":"左侧闪避失败后不要连续左闪，改用向右绕后或跳跃拉开。","source":"教练建议库 v0.1"}

@@ -1,0 +1,12 @@
+{
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "api_key_env": "OPENAI_API_KEY",
+  "temperature": 0.2,
+  "max_tokens": 800,
+  "timeout_sec": 30,
+  "top_k": 3,
+  "prompt_file": "prompts/coach_report.txt",
+  "tips_file": "data/training_tips.jsonl",
+  "test_file": "data/test_cases.jsonl"
+}
