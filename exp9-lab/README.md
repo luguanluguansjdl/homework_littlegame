@@ -53,6 +53,7 @@ exp9-lab/
 │  └─ report_data.json          # 报告用汇总数据
 ├─ figures/                     # 报告图表 PNG
 ├─ report/
+│  ├─ build_lab9_report.py       # 由结果数据生成报告 DOCX/PDF
 │  ├─ 软工二班-24111302092-丁禹-实验9-Harness可靠性与迭代优化.docx
 │  └─ 软工二班-24111302092-丁禹-实验9-Harness可靠性与迭代优化.pdf
 └─ README.md
@@ -133,4 +134,5 @@ Copy-Item .env.example versions\iter2\.env
 
 - 仓库：<https://github.com/luguanluguansjdl/homework_littlegame>
 - 基线 Commit：`91570e5f86e4791a64cdebc387409a12b205524c`
+- 实验9代码/测试/结果 Commit：`6c7e09c10089b025a9816717b8f138ae37c7f333`
 - 实验9目录：`exp9-lab/`
