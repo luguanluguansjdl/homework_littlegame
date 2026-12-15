@@ -1,0 +1,35 @@
+{
+  "label": "stability_iter2",
+  "version_dir": "E:\\Program Files\\workspace_meme\\lab_reports\\homework_littlegame_repo\\exp9-lab\\versions\\iter2",
+  "timestamp": "2026-12-16T00:36:27+08:00",
+  "cases_total": 15,
+  "executed": 15,
+  "unexecuted": 0,
+  "pass": 15,
+  "fail": 0,
+  "pass_rate": 1.0,
+  "by_group": {
+    "正常": {
+      "total": 3,
+      "pass": 3,
+      "executed": 3
+    },
+    "边界": {
+      "total": 12,
+      "pass": 12,
+      "executed": 12
+    }
+  },
+  "mode_counts": {
+    "llm+rag": 15,
+    "fallback": 0,
+    "other": 0
+  },
+  "avg_latency_all_sec": 4.525,
+  "avg_latency_llm_ok_sec": 4.525,
+  "total_prompt_tokens": 32295,
+  "total_completion_tokens": 2714,
+  "total_tokens": 35009,
+  "model_call_count": 15,
+  "avg_tokens_per_model_call": 2333.9
+}

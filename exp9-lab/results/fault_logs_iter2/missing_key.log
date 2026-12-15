@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\Program Files\workspace_meme\lab_reports\homework_littlegame_repo\exp9-lab\versions\iter2\coach_server.py", line 109, in do_POST
+    text, usage = cp.call_llm(self.config, messages)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Program Files\workspace_meme\lab_reports\homework_littlegame_repo\exp9-lab\versions\iter2\coach_prototype.py", line 271, in call_llm
+    raise RuntimeError(
+RuntimeError: 没有找到 API Key。请在 .env 中设置 COACH_MISSING_KEY，或把 base_url 改为本地 Ollama 地址。

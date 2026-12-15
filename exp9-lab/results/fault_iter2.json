@@ -1,0 +1,140 @@
+[
+  {
+    "version": "iter2",
+    "scenario": "timeout",
+    "config": "config_timeout.json",
+    "server_started": true,
+    "http_status": 200,
+    "ok": true,
+    "report_mode": "fallback",
+    "errors": [
+      "连接模型接口失败：timed out"
+    ],
+    "latency_sec": 0.178,
+    "report_present": true,
+    "report_fields_ok": true,
+    "pass": true,
+    "response": {
+      "ok": true,
+      "report": {
+        "summary": "本局战斗 180 秒，攻击 40 次、闪避 25 次、受击 5 次。",
+        "weaknesses": [
+          "未发现明显单一弱点"
+        ],
+        "suggestions": [
+          {
+            "text": "未发现单一弱点，建议保持攻守节奏，下一局重点观察左侧闪避和连击中断。",
+            "tip_id": "T08"
+          }
+        ],
+        "mode": "fallback"
+      },
+      "meta": {
+        "mode": "fallback",
+        "tags": [
+          "generic"
+        ],
+        "retrieved_tip_ids": [
+          "T08"
+        ],
+        "latency_sec": 0.16,
+        "usage": {},
+        "errors": [
+          "连接模型接口失败：timed out"
+        ]
+      }
+    }
+  },
+  {
+    "version": "iter2",
+    "scenario": "missing_key",
+    "config": "config_missing_key.json",
+    "server_started": true,
+    "http_status": 200,
+    "ok": true,
+    "report_mode": "fallback",
+    "errors": [
+      "没有找到 API Key。请在 .env 中设置 COACH_MISSING_KEY，或把 base_url 改为本地 Ollama 地址。"
+    ],
+    "latency_sec": 0.02,
+    "report_present": true,
+    "report_fields_ok": true,
+    "pass": true,
+    "response": {
+      "ok": true,
+      "report": {
+        "summary": "本局战斗 180 秒，攻击 40 次、闪避 25 次、受击 5 次。",
+        "weaknesses": [
+          "未发现明显单一弱点"
+        ],
+        "suggestions": [
+          {
+            "text": "未发现单一弱点，建议保持攻守节奏，下一局重点观察左侧闪避和连击中断。",
+            "tip_id": "T08"
+          }
+        ],
+        "mode": "fallback"
+      },
+      "meta": {
+        "mode": "fallback",
+        "tags": [
+          "generic"
+        ],
+        "retrieved_tip_ids": [
+          "T08"
+        ],
+        "latency_sec": 0.0,
+        "usage": {},
+        "errors": [
+          "没有找到 API Key。请在 .env 中设置 COACH_MISSING_KEY，或把 base_url 改为本地 Ollama 地址。"
+        ]
+      }
+    }
+  },
+  {
+    "version": "iter2",
+    "scenario": "bad_upstream",
+    "config": "config_bad_upstream.json",
+    "server_started": true,
+    "http_status": 200,
+    "ok": true,
+    "report_mode": "fallback",
+    "errors": [
+      "连接模型接口失败：timed out"
+    ],
+    "latency_sec": 2.056,
+    "report_present": true,
+    "report_fields_ok": true,
+    "pass": true,
+    "response": {
+      "ok": true,
+      "report": {
+        "summary": "本局战斗 180 秒，攻击 40 次、闪避 25 次、受击 5 次。",
+        "weaknesses": [
+          "未发现明显单一弱点"
+        ],
+        "suggestions": [
+          {
+            "text": "未发现单一弱点，建议保持攻守节奏，下一局重点观察左侧闪避和连击中断。",
+            "tip_id": "T08"
+          }
+        ],
+        "mode": "fallback"
+      },
+      "meta": {
+        "mode": "fallback",
+        "tags": [
+          "generic"
+        ],
+        "retrieved_tip_ids": [
+          "T08"
+        ],
+        "latency_sec": 2.04,
+        "usage": {},
+        "errors": [
+          "连接模型接口失败：timed out"
+        ]
+      }
+    }
+  }
+]

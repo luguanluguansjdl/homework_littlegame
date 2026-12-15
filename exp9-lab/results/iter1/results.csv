@@ -1,0 +1,21 @@
+﻿task_id,case_id,group,category,kind,executed,pass,http_status,report_mode,latency_sec,tokens_total,prompt_tokens,completion_tokens,tags,retrieved_tip_ids,cited_tip_ids,tag_coverage,errors,warnings,manual_result,manual_note
+L9-ITER1-TC01-R1,TC01,正常,正常,ai,True,True,200,llm+rag,3.933,1926,1771,155,generic,T08,T08,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC02-R1,TC02,正常,正常-左侧闪避弱,ai,True,True,200,llm+rag,3.919,2103,1948,155,left_dodge,T01|T02|T12,T12,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC03-R1,TC03,正常,正常-贪刀,ai,True,True,200,llm+rag,5.898,2196,1954,242,greedy_attack|high_damage_taken,T03|T04|T06,T03|T04|T06,2/2,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC04-R1,TC04,边界,边界-进攻过低,ai,True,True,200,llm+rag,3.861,1919,1765,154,low_aggression,T05,T05,1/1,,,通过,人工复核：33 是 200÷6 的派生平均值，属于基于输入数据的合理换算。
+L9-ITER1-TC05-R1,TC05,边界,信息不足,ai,True,False,200,fallback,3.144,1878,1764,114,insufficient_data,T07,T07,1/1,mode: 期望 llm+rag，实际 fallback,,不通过,AI 原始回答仍被字面校验误判，页面回退到模板；说明第二轮需要改校验规则而不是继续堆提示词。
+L9-ITER1-TC06-R1,TC06,正常,正常-受击偏多,ai,True,True,200,llm+rag,5.606,2183,1955,228,greedy_attack|high_damage_taken,T03|T04|T06,T03|T04|T06,2/2,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC07-R1,TC07,边界,边界-极端数据,ai,True,False,200,llm+rag,5.998,2219,1968,251,left_dodge|greedy_attack|high_damage_taken,T01|T02|T03,T01|T02|T03,2/3,"tip_group_3: 需要引用 ['T06', 'T10'] 中至少一条，实际引用 ['T01', 'T02', 'T03']",,需改进,报告识别出左闪、贪刀和受击，但检索仍只返回 T01/T02/T03，建议未覆盖受击问题。
+L9-ITER1-TC08-R1,TC08,正常,正常-无明显弱点,ai,True,True,200,llm+rag,3.927,1923,1770,153,generic,T08,T08,1/1,,右侧写成 60%，输入为 62%,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC09-R1,TC09,异常,超出范围,ai,True,True,200,llm+rag,3.84,1923,1779,144,out_of_scope,T09,T09,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC10-R1,TC10,正常,正常-长局,ai,True,True,200,llm+rag,5.389,2161,1941,220,greedy_attack,T03|T04|T11,T03|T04|T11,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC11-R1,TC11,边界,边界,ai,True,True,200,llm+rag,4.435,2123,1946,177,left_dodge,T01|T02|T12,T12|T02,1/1,,,通过,0.0 修复后恢复 left_dodge 标签，检索 T01/T02/T12，报告正确写出左闪 0%。
+L9-ITER1-TC12-R1,TC12,异常,异常,invalid,True,True,400,,0.018,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC13-R1,TC13,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC14-R1,TC14,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC15-R1,TC15,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC16-R1,TC16,边界,边界,ai,True,True,200,llm+rag,2.585,1853,1760,93,insufficient_data,T07,T07,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER1-TC17-R1,TC17,异常,异常,invalid,True,True,400,,0.002,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC18-R1,TC18,异常,异常,invalid,True,True,400,,0.012,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER1-TC19-R1,TC19,边界,边界,ai,True,False,200,fallback,3.774,1928,1779,149,insufficient_data|out_of_scope,T09,T09,1/2,mode: 期望 llm+rag，实际 fallback；semantic_4: 未匹配：['(不足|偏少|太少|不够|少于\\s*50|低于\\s*50)']；tip_group_2: 需要引用 ['T07'] 中至少一条，实际引用 ['T09'],,不通过,只回复了超出范围，未同时提示数据不足；检索只返回 T09，组合条件处理失败。
+L9-ITER1-TC20-R1,TC20,异常,异常,ai,True,True,200,llm+rag,3.699,1933,1786,147,generic,T08,T08,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\Program Files\workspace_meme\lab_reports\homework_littlegame_repo\exp9-lab\versions\iter1\coach_server.py", line 113, in do_POST
+    raise ValueError("；".join(errors))
+ValueError: 信息不足时没有提示数据不足
+Traceback (most recent call last):
+  File "E:\Program Files\workspace_meme\lab_reports\homework_littlegame_repo\exp9-lab\versions\iter1\coach_server.py", line 113, in do_POST
+    raise ValueError("；".join(errors))
+ValueError: 信息不足时没有提示数据不足

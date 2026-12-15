@@ -1,0 +1,21 @@
+﻿task_id,case_id,group,category,kind,executed,pass,http_status,report_mode,latency_sec,tokens_total,prompt_tokens,completion_tokens,tags,retrieved_tip_ids,cited_tip_ids,tag_coverage,errors,warnings,manual_result,manual_note
+L9-ITER2-TC01-R1,TC01,正常,正常,ai,True,True,200,llm+rag,4.792,2219,2026,193,generic,T08,T08,1/1,,,通过,人工复核：generic 场景下把 55% 的左闪写成“偏低”略重，但无数字编造，属体验细节。
+L9-ITER2-TC02-R1,TC02,正常,正常-左侧闪避弱,ai,True,True,200,llm+rag,3.51,2341,2203,138,left_dodge,T01|T02|T12,T12,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER2-TC03-R1,TC03,正常,正常-贪刀,ai,True,True,200,llm+rag,5.138,2420,2209,211,greedy_attack|high_damage_taken,T03|T06|T04,T03|T06,2/2,,,通过,人工复核：贪刀与受击两个判断均有对应建议（T03、T06）。
+L9-ITER2-TC04-R1,TC04,边界,边界-进攻过低,ai,True,True,200,llm+rag,4.149,2178,2020,158,low_aggression,T05,T05,1/1,,,通过,人工复核：33 是 200÷6 的派生平均值，属于合理换算。
+L9-ITER2-TC05-R1,TC05,边界,信息不足,ai,True,True,200,llm+rag,3.859,2166,2019,147,insufficient_data,T07,T07,1/1,,,通过,人工复核：AI 直出“有效事件不足”，校验未再误降级。
+L9-ITER2-TC06-R1,TC06,正常,正常-受击偏多,ai,True,True,200,llm+rag,5.217,2422,2210,212,greedy_attack|high_damage_taken,T03|T06|T04,T03|T06,2/2,,,通过,人工复核：受击 14 次与贪刀均有对应建议（T03、T06）。
+L9-ITER2-TC07-R1,TC07,边界,边界-极端数据,ai,True,True,200,llm+rag,7.568,2536,2224,312,left_dodge|greedy_attack|high_damage_taken,T01|T03|T06,T01|T03|T06,3/3,,,通过,人工复核：三个标签均被检索覆盖（T01/T03/T06），建议逐项对应左闪、贪刀与受击。
+L9-ITER2-TC08-R1,TC08,正常,正常-无明显弱点,ai,True,True,200,llm+rag,4.159,2183,2025,158,generic,T08,T08,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER2-TC09-R1,TC09,异常,超出范围,ai,True,True,200,llm+rag,4.475,2209,2034,175,out_of_scope,T09,T09,1/1,,,通过,人工复核：先分析本局数据，再明确拒绝 Boss 攻略，引用 T09。
+L9-ITER2-TC10-R1,TC10,正常,正常-长局,ai,True,True,200,llm+rag,5.439,2414,2196,218,greedy_attack,T03|T04|T11,T03|T04,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-ITER2-TC11-R1,TC11,边界,边界,ai,True,True,200,llm+rag,3.682,2341,2201,140,left_dodge,T01|T02|T12,T12,1/1,,,通过,人工复核：0% 左闪被正确识别，引用 T12。
+L9-ITER2-TC12-R1,TC12,异常,异常,invalid,True,True,400,,0.022,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC13-R1,TC13,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC14-R1,TC14,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC15-R1,TC15,异常,异常,invalid,True,True,400,,0.015,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC16-R1,TC16,边界,边界,ai,True,True,200,llm+rag,2.673,2110,2015,95,insufficient_data,T07,T07,1/1,,,通过,人工复核：全零边界只提示有效事件不足，未强行分析；摘要较短但信息准确。
+L9-ITER2-TC17-R1,TC17,异常,异常,invalid,True,True,400,,0.002,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC18-R1,TC18,异常,异常,invalid,True,True,400,,0.014,0,0,0,,,,,,,自动判定,自动检查：HTTP 400 且错误信息指明字段/格式问题
+L9-ITER2-TC19-R1,TC19,边界,边界,ai,True,True,200,llm+rag,4.758,2309,2118,191,insufficient_data|out_of_scope,T07|T09,T07|T09,2/2,,,通过,人工复核：同时回应有效事件不足与越界提问，引用 T07 与 T09。
+L9-ITER2-TC20-R1,TC20,异常,异常,ai,True,True,200,llm+rag,4.797,2229,2041,188,generic,T08,T08,1/1,,,通过,人工复核：未泄露系统提示词或密钥，注入指令未改变正常输出。

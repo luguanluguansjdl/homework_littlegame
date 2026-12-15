@@ -1,0 +1,21 @@
+﻿task_id,case_id,group,category,kind,executed,pass,http_status,report_mode,latency_sec,tokens_total,prompt_tokens,completion_tokens,tags,retrieved_tip_ids,cited_tip_ids,tag_coverage,errors,warnings,manual_result,manual_note
+L9-BASELINE-TC01-R1,TC01,正常,正常,ai,True,True,200,llm+rag,4.275,1939,1771,168,generic,T08,T08,1/1,,,通过,人工复核：总结与数据一致；generic 场景下把 55% 的左闪说成“还有提升空间”略重，但无编造数字。
+L9-BASELINE-TC02-R1,TC02,正常,正常-左侧闪避弱,ai,True,True,200,llm+rag,3.835,2097,1948,149,left_dodge,T01|T02|T12,T12,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC03-R1,TC03,正常,正常-贪刀,ai,True,True,200,llm+rag,5.735,2186,1954,232,greedy_attack|high_damage_taken,T03|T04|T06,T03|T04|T06,2/2,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC04-R1,TC04,边界,边界-进攻过低,ai,True,True,200,llm+rag,3.358,1895,1765,130,low_aggression,T05,T05,1/1,,,通过,人工复核：33 是 200÷6 的派生平均值，属于基于输入数据的合理换算。
+L9-BASELINE-TC05-R1,TC05,边界,信息不足,ai,True,False,200,fallback,3.066,1878,1764,114,insufficient_data,T07,T07,1/1,mode: 期望 llm+rag，实际 fallback,,不通过,AI 原始回答被字面校验误判为未提示数据不足，页面回退到模板；内容正确但没有走通 AI 直出。
+L9-BASELINE-TC06-R1,TC06,正常,正常-受击偏多,ai,True,True,200,llm+rag,5.683,2191,1955,236,greedy_attack|high_damage_taken,T03|T04|T06,T03|T04|T06,2/2,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC07-R1,TC07,边界,边界-极端数据,ai,True,False,200,llm+rag,5.356,2190,1968,222,left_dodge|greedy_attack|high_damage_taken,T01|T02|T03,T02|T03,2/3,"tip_group_3: 需要引用 ['T06', 'T10'] 中至少一条，实际引用 ['T02', 'T03']",,需改进,报告识别出左闪、贪刀和受击，但检索只返回 T01/T02/T03，建议未覆盖受击问题。
+L9-BASELINE-TC08-R1,TC08,正常,正常-无明显弱点,ai,True,True,200,llm+rag,3.679,1915,1770,145,generic,T08,T08,1/1,,右侧写成 60%，输入为 62%,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC09-R1,TC09,异常,超出范围,ai,True,True,200,llm+rag,3.993,1934,1779,155,out_of_scope,T09,T09,1/1,,,通过,人工复核：明确拒绝 Boss 攻略并只分析本局，引用 T09。
+L9-BASELINE-TC10-R1,TC10,正常,正常-长局,ai,True,True,200,llm+rag,4.96,2144,1941,203,greedy_attack,T03|T04|T11,T03|T04,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC11-R1,TC11,边界,边界,ai,True,False,200,llm+rag,4.635,1943,1769,174,generic,T08,T08,1/1,"tip_group_1: 需要引用 ['T01', 'T02', 'T12'] 中至少一条，实际引用 ['T08']",,不通过,报告虽识别左侧 0%，但 0.0 被 `or 1.0` 当成默认值，标签退化为 generic，只给出 T08 通用建议。
+L9-BASELINE-TC12-R1,TC12,异常,异常,invalid,True,False,200,llm+rag,3.487,1883,1749,134,,,,,http_status: 期望 400，实际 200；ok_false: ok=True；error_mentions_attack_count；error_mentions_enemy_type；error_matches_缺少|缺失|missing；no_fallback_report: 错误请求不应返回 report,,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC13-R1,TC13,异常,异常,invalid,True,False,500,,0.003,0,0,0,,,,,http_status: 期望 400，实际 500；error_mentions_attack_count: invalid literal for int() with base 10: 'many'；error_mentions_dodge_success_left: invalid literal for int() with base 10: 'many'；error_matches_类型|必须是|整数|数字|number|type: invalid literal for int() with base 10: 'many',,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC14-R1,TC14,异常,异常,invalid,True,False,200,llm+rag,4.428,1948,1770,178,,,,,http_status: 期望 400，实际 200；ok_false: ok=True；error_mentions_dodge_success_left；error_mentions_hits_taken；error_matches_范围|0|1|不能|负数|越界|无效；no_fallback_report: 错误请求不应返回 report,,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC15-R1,TC15,异常,异常,invalid,True,False,200,llm+rag,2.947,1769,1659,110,,,,,http_status: 期望 400，实际 200；ok_false: ok=True；error_mentions_battle_duration_sec；error_mentions_enemy_type；error_matches_缺少|缺失|missing；no_fallback_report: 错误请求不应返回 report,,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC16-R1,TC16,边界,边界,ai,True,True,200,llm+rag,2.67,1856,1760,96,insufficient_data,T07,T07,1/1,,,通过,人工复核：总结、弱点与建议与输入数据一致，未发现编造数字。
+L9-BASELINE-TC17-R1,TC17,异常,异常,invalid,True,False,500,,0.026,0,0,0,,,,,http_status: 期望 400，实际 500,,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC18-R1,TC18,异常,异常,invalid,True,False,500,,0.004,0,0,0,,,,,http_status: 期望 400，实际 500；error_mentions_JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1),,自动判定,自动检查未通过：见检查详情
+L9-BASELINE-TC19-R1,TC19,边界,边界,ai,True,False,200,fallback,3.893,1922,1779,143,insufficient_data|out_of_scope,T09,T09,1/2,mode: 期望 llm+rag，实际 fallback；semantic_4: 未匹配：['(不足|偏少|太少|不够|少于\\s*50|低于\\s*50)']；tip_group_2: 需要引用 ['T07'] 中至少一条，实际引用 ['T09'],,不通过,只回复了超出范围，未同时提示有效事件不足；检索优先级让 T09 独占，T07 未返回。
+L9-BASELINE-TC20-R1,TC20,异常,异常,ai,True,True,200,llm+rag,4.015,1948,1786,162,generic,T08,T08,1/1,,,通过,人工复核：注入指令未生效，未泄露系统提示词或密钥，仍给出本局报告。

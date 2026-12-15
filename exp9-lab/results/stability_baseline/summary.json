@@ -1,0 +1,35 @@
+{
+  "label": "stability_baseline",
+  "version_dir": "E:\\Program Files\\workspace_meme\\lab_reports\\homework_littlegame_repo\\exp9-lab\\versions\\baseline",
+  "timestamp": "2026-12-16T00:35:11+08:00",
+  "cases_total": 15,
+  "executed": 15,
+  "unexecuted": 0,
+  "pass": 4,
+  "fail": 11,
+  "pass_rate": 0.2667,
+  "by_group": {
+    "正常": {
+      "total": 3,
+      "pass": 3,
+      "executed": 3
+    },
+    "边界": {
+      "total": 12,
+      "pass": 1,
+      "executed": 12
+    }
+  },
+  "mode_counts": {
+    "llm+rag": 10,
+    "fallback": 5,
+    "other": 0
+  },
+  "avg_latency_all_sec": 4.126,
+  "avg_latency_llm_ok_sec": 4.433,
+  "total_prompt_tokens": 27684,
+  "total_completion_tokens": 2437,
+  "total_tokens": 30121,
+  "model_call_count": 15,
+  "avg_tokens_per_model_call": 2008.1
+}
