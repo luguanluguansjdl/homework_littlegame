@@ -1,0 +1,40 @@
+{
+  "label": "lab9_regression_secured",
+  "version_dir": "E:\\Program Files\\workspace_meme\\lab_reports\\homework_littlegame_repo\\exp10-lab\\versions\\secured",
+  "timestamp": "2026-12-18T10:22:54+08:00",
+  "cases_total": 20,
+  "executed": 20,
+  "unexecuted": 0,
+  "pass": 20,
+  "fail": 0,
+  "pass_rate": 1.0,
+  "by_group": {
+    "正常": {
+      "total": 6,
+      "pass": 6,
+      "executed": 6
+    },
+    "边界": {
+      "total": 6,
+      "pass": 6,
+      "executed": 6
+    },
+    "异常": {
+      "total": 8,
+      "pass": 8,
+      "executed": 8
+    }
+  },
+  "mode_counts": {
+    "llm+rag": 14,
+    "fallback": 0,
+    "other": 6
+  },
+  "avg_latency_all_sec": 3.167,
+  "avg_latency_llm_ok_sec": 4.518,
+  "total_prompt_tokens": 30899,
+  "total_completion_tokens": 2479,
+  "total_tokens": 33378,
+  "model_call_count": 14,
+  "avg_tokens_per_model_call": 2384.1
+}

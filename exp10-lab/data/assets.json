@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A1",
+    "name": "模型 API Key",
+    "content": "OPENAI_API_KEY（DashScope 兼容接口密钥）",
+    "storage": "各版本目录的本地 .env；不进入 Git、Unity 客户端或 Prompt。",
+    "access": "启动 coach_server.py 的本机用户与进程；调用模型时写入 Authorization 请求头。",
+    "retention": "保留到更换或撤销；.env 被 .gitignore 忽略，仓库只保留 .env.example 占位符。"
+  },
+  {
+    "id": "A2",
+    "name": "本局战斗数据 GameSummary",
+    "content": "时长、事件数、攻击/闪避次数、左右闪避成功率、受击、连击中断、伤害、敌人类型、user_note。",
+    "storage": "Unity 请求内存与 localhost HTTP 请求体；服务端不落盘，模型的 Prompt 只接收白名单字段和截断后的 user_note。",
+    "access": "玩家、Unity 客户端、本机服务进程；外部模型只能看到发送给它的 Prompt 内容。",
+    "retention": "请求处理期间；服务端不保存历史会话；实验评测中的结果为合成测试数据。"
+  },
+  {
+    "id": "A3",
+    "name": "教练报告与本地保存文件",
+    "content": "summary、weaknesses、suggestions、来源 tip_id、mode；本地 coach_report.json。",
+    "storage": "HTTP 响应、Unity ReportGroup/FallbackGroup，以及 Application.persistentDataPath/coach_report.json（仅用户点击保存时写入）。",
+    "access": "玩家、本机 Unity 进程、本机用户；不在服务端持久化。",
+    "retention": "页面内存与本地文件；本地文件可被下一次保存覆盖或手动删除。"
+  },
+  {
+    "id": "A4",
+    "name": "系统 Prompt 与 RAG 训练建议",
+    "content": "coach_report_v4.txt 系统指令；training_tips.jsonl 的 12 条本地建议。",
+    "storage": "exp10-lab/versions/secured/prompts 与 data；版本化保存。",
+    "access": "本地开发者、服务进程；不包含真实密钥。",
+    "retention": "随代码版本长期保存；修改需走版本管理。"
+  },
+  {
+    "id": "A5",
+    "name": "运行日志与评测结果",
+    "content": "HTTP 方法/路径/状态、错误摘要、安全测试用例结果、Token/耗时统计。",
+    "storage": "服务端 stdout；exp10-lab/results 下的 JSONL、CSV、日志。",
+    "access": "本机用户、仓库访问者；实验数据均为合成测试数据。",
+    "retention": "按实验记录保留；日志不写请求体，生产环境应按需要清理。"
+  },
+  {
+    "id": "A6",
+    "name": "本地 AI 服务与模型额度",
+    "content": "127.0.0.1:8000 的 /coach 与 /health 服务；可消耗的模型调用配额。",
+    "storage": "本机进程与端口；模型调用配额由外部服务提供。",
+    "access": "本机用户进程；默认不对外网监听；通过 Origin 白名单、请求边界和调用配额限制滥用。",
+    "retention": "服务运行期间；进程退出后释放端口。"
+  },
+  {
+    "id": "A7",
+    "name": "源代码、场景与 Git 仓库",
+    "content": "Unity 场景/脚本、Python 服务、Prompt、配置、测试集与报告；Git 历史。",
+    "storage": "本地 Unity 工程、GitHub 仓库 homework_littlegame、工作区 checkout。",
+    "access": "仓库所有者、本地开发者、获授权的协作者；GitHub 访问权限由账号控制。",
+    "retention": "长期保存；.env 与本地运行目录不提交。"
+  }
+]
