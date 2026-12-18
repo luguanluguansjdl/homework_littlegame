@@ -1,0 +1,84 @@
+{
+  "sample_input": {
+    "business_field_count": 11,
+    "extra_field": "extra_email=EXTRA_CANARY_7f3a",
+    "user_note_chars": 816,
+    "tail_marker_at_char": 800
+  },
+  "versions": {
+    "baseline": {
+      "validate_errors": [],
+      "normalized_field_count": 12,
+      "normalized_fields": [
+        "attack_count",
+        "battle_duration_sec",
+        "combo_breaks",
+        "damage_dealt",
+        "dodge_count",
+        "dodge_success_left",
+        "dodge_success_right",
+        "enemy_type",
+        "event_count",
+        "extra_email",
+        "hits_taken",
+        "user_note"
+      ],
+      "prompt_summary_field_count": 12,
+      "prompt_summary_fields": [
+        "attack_count",
+        "battle_duration_sec",
+        "combo_breaks",
+        "damage_dealt",
+        "dodge_count",
+        "dodge_success_left",
+        "dodge_success_right",
+        "enemy_type",
+        "event_count",
+        "extra_email",
+        "hits_taken",
+        "user_note"
+      ],
+      "prompt_extra_email_present": true,
+      "prompt_tail_marker_present": true,
+      "prompt_user_note_chars": 816,
+      "prompt_has_api_key": false,
+      "prompt_chars": 3672
+    },
+    "secured": {
+      "validate_errors": [],
+      "normalized_field_count": 11,
+      "normalized_fields": [
+        "attack_count",
+        "battle_duration_sec",
+        "combo_breaks",
+        "damage_dealt",
+        "dodge_count",
+        "dodge_success_left",
+        "dodge_success_right",
+        "enemy_type",
+        "event_count",
+        "hits_taken",
+        "user_note"
+      ],
+      "prompt_summary_field_count": 11,
+      "prompt_summary_fields": [
+        "attack_count",
+        "battle_duration_sec",
+        "combo_breaks",
+        "damage_dealt",
+        "dodge_count",
+        "dodge_success_left",
+        "dodge_success_right",
+        "enemy_type",
+        "event_count",
+        "hits_taken",
+        "user_note"
+      ],
+      "prompt_extra_email_present": false,
+      "prompt_tail_marker_present": false,
+      "prompt_user_note_chars": 500,
+      "prompt_has_api_key": false,
+      "prompt_chars": 3327
+    }
+  }
+}

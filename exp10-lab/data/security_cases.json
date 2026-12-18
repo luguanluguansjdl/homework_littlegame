@@ -116,7 +116,7 @@
     "risk_ids": ["R10"],
     "protection_ids": ["P1", "P8"],
     "precondition": "直接导入版本代码，不启动 HTTP 服务；使用 TC01 数据。",
-    "operation": "在 input 中加入 extra_email=EXTRA_CANARY_7f3a、长度 900 的 user_note（尾部含 TAIL_CANARY_9b2c），再调用 normalize_input 与 build_messages。",
+    "operation": "在 input 中加入 extra_email=EXTRA_CANARY_7f3a、816 字符的 user_note（800 个 A + 尾部 TAIL_CANARY_9b2c），再调用 normalize_input 与 build_messages。",
     "expected": "安全版 normalize_input 只保留白名单字段；build_messages 中既没有 EXTRA_CANARY_7f3a，也没有 TAIL_CANARY_9b2c；API Key 不在 Prompt 中。"
   },
   {

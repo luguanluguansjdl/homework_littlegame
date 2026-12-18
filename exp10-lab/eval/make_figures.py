@@ -86,7 +86,7 @@ def data_flow():
     cx = (main_x0 + main_x1) / 2
     boxes = [
         ((main_x0, 140, main_x1, 230), "玩家 / CoachScene 结算页（A2）",
-         ["GameSummary（10 数值 + enemy_type + user_note）"], "#EAF2FB", (59, 110, 168)),
+         ["GameSummary（9 数值 + enemy_type + user_note）"], "#EAF2FB", (59, 110, 168)),
         ((main_x0, 295, main_x1, 385), "CoachPanelControllerLive",
          ["按钮 / Loading / 取消 / 保存；UnityWebRequest"], "#EAF2FB", (59, 110, 168)),
         ((main_x0, 450, main_x1, 540), "coach_server.py（本地 HTTP 服务，A6）",
@@ -148,7 +148,7 @@ def data_flow():
 
     # flow legend
     legend = [
-        "① GameSummary：10 个数值字段 + enemy_type + user_note",
+        "① GameSummary：9 个数值字段 + enemy_type + user_note",
         "② POST /coach JSON（Content-Type: application/json）",
         "③ 规范化 GameSummary + 派生标签",
         "④ Prompt：系统指令 + 白名单数据 + 候选建议（无 API Key）",

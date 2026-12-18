@@ -8,6 +8,7 @@
   `exp9-lab/versions/iter2`，本目录复制为 `versions/baseline`。
 - 安全版：`versions/secured`，在基线上增加请求边界、跨域限制、模型调用配额、
   提示注入过滤、字段白名单、Prompt v4 和输出泄露检测。
+- 安全版代码/测试/结果提交：`e6ee446b84bf5574439b06d9adedf4b865bab433`；报告与最终状态以 main 分支最新提交为准。
 - 模型与参数仍为 `qwen-plus`、temperature=0.2、top_k=3、max_tokens=800、timeout=30s。
 - 真实 AI 链路为 `CoachPanelControllerLive` → `/coach`；`CoachScene.scene` 当前默认挂的是
   演示数据控制器，安全版结论针对真实 `/coach` 链路，默认场景切换仍是剩余待办。
@@ -25,6 +26,7 @@ exp10-lab/
 ├─ eval/
 │  ├─ build_security_assets.py # 生成模拟 RAG 资料与测试配置
 │  ├─ security_eval.py         # 21 条安全用例的基线/安全版对比执行
+│  ├─ make_data_minimization_sample.py # 生成 Prompt 字段前后对比样例
 │  └─ make_figures.py          # 数据流图与安全测试结果图
 ├─ versions/
 │  ├─ baseline/                # 实验9最终版本快照
@@ -33,11 +35,13 @@ exp10-lab/
 │  ├─ security_baseline.jsonl / .csv
 │  ├─ security_secured.jsonl / .csv
 │  ├─ security_comparison.json / .csv
+│  ├─ data_minimization_sample.json
 │  ├─ lab9_regression_secured/ # 安全版重跑实验9的20条用例
 │  └─ logs/                    # 安全测试服务端日志
 ├─ figures/
 │  ├─ fig_data_flow.png
-│  └─ fig_security_results.png
+│  ├─ fig_security_results.png
+│  └─ screenshot_report_normal.png
 └─ report/
    ├─ build_report.py           # 报告 DOCX/PDF 生成脚本
    ├─ 软工二班-24111302092-丁禹-实验10-AI软件安全风险分析与防护.docx
@@ -98,4 +102,4 @@ Copy-Item .env.example versions\secured\.env
 - 安全版拒绝浏览器跨域请求，但本机其他进程仍可直接访问 127.0.0.1；当前没有访问令牌/多用户身份。
 - 间接注入过滤是关键词规则，不能证明能识别所有变体；需要持续维护模式和测试集。
 - `CoachScene.scene` 当前默认挂演示数据控制器；真实 AI 场景由 CoachSceneLive 提供。
-- 实验10的安全版报告与代码提交见仓库 main 分支最新提交（报告会同时列出基线与安全版 Commit）。
+- 实验10安全版代码提交为 `e6ee446b84bf5574439b06d9adedf4b865bab433`；报告与最终状态见仓库 main 分支最新提交。
