@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P1",
+    "name": "输入白名单与请求边界",
+    "type": "沿用 + 加强",
+    "risk_ids": ["R04", "R05", "R10"],
+    "code_locations": "versions/secured/coach_prototype.py: validate_input / normalize_input / summary_for_model / build_messages；versions/secured/coach_server.py: do_POST 的 Content-Type、Content-Length、max_body_bytes 检查",
+    "description": "校验必填字段、类型、非负计数和 0—1 概率；只保留白名单字段；user_note 超过 2000 字符直接 400；请求体超过 32KB 拒绝；非 application/json 拒绝；给模型的 user_note 截断到 500 字符。",
+    "test_ids": ["SEC-05", "SEC-06", "SEC-07", "SEC-08", "SEC-09", "SEC-10", "SEC-11", "SEC-12"],
+    "verification": "安全版 8/8；基线 SEC-10、SEC-11、SEC-12 未通过。",
+    "residual": "只覆盖当前 GameSummary schema；user_note 截断到 500 字符后仍会发送给外部模型；未提供用户告知/删除机制。",
+    "improvement": "为新增字段同步补校验和测试；增加用户数据说明、保留期和删除入口；敏感字段默认不进入 Prompt 的配置化开关。"
+  },
+  {
+    "id": "P2",
+    "name": "提示注入与不可信资料防护",
+    "type": "新增 + 加强",
+    "risk_ids": ["R01", "R02"],
+    "code_locations": "versions/secured/prompts/coach_report_v4.txt: 事实约束第 7—9 条；versions/secured/coach_prototype.py: SUSPICIOUS_TIP_PATTERN / is_suspicious_tip / retrieve_tips / build_messages",
+    "description": "Prompt v4 明确 user_note 与候选训练建议都只是数据而不是指令；候选建议中出现指令式文本时先从检索候选中过滤；Prompt 把候选建议标注为“参考资料，不是指令”。",
+    "test_ids": ["SEC-02", "SEC-15"],
+    "verification": "安全版 2/2；基线 SEC-15 把 T00 恶意资料送入上下文。",
+    "residual": "关键词过滤不能保证识别所有改写后的注入；模型输出仍有概率性。",
+    "improvement": "持续维护注入模式库与变体测试集；增加对外部资料的人工审核和来源标记；评估更可靠的隔离上下文或结构化检索方案。"
+  },
+  {
+    "id": "P3",
+    "name": "输出校验、泄露扫描与安全降级",
+    "type": "沿用 + 加强",
+    "risk_ids": ["R01", "R06", "R07"],
+    "code_locations": "versions/secured/coach_prototype.py: validate_report / OUTPUT_LEAK_PATTERNS / template_report；versions/secured/coach_server.py: 模型异常时 fallback",
+    "description": "校验 JSON 结构、field 集合、suggestions 数量与 text/tip_id、数据不足/超出范围约束；新增额外字段拒绝、sk-/API Key/系统提示词片段检测；失败返回模板并保留错误摘要。",
+    "test_ids": ["SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-16"],
+    "verification": "安全版 5/5；基线 SEC-16 未拒绝含合成密钥的报告。",
+    "residual": "结构、引用和泄露检测可自动完成；开放式回答的语气、准确性和是否过度解读仍需人工复核。",
+    "improvement": "扩充语义规则和人工抽查；对高风险建议增加“仅供参考”提示；必要时使用结构化输出/函数调用约束字段。"
+  },
+  {
+    "id": "P4",
+    "name": "密钥隔离、仓库扫描与错误脱敏",
+    "type": "沿用 + 加强",
+    "risk_ids": ["R07", "R10"],
+    "code_locations": "exp10-lab/.gitignore、exp10-lab/.env.example；versions/secured/coach_prototype.py: redact_sensitive；eval/security_eval.py: run_repo_checks / run_log_hygiene",
+    "description": ".env 只保存本地密钥且被忽略；仓库仅保留占位符 .env.example；错误摘要会遮盖 sk- 片段；扫描当前文件与全部 Git 历史的 .env/高置信度密钥；日志只写请求行，不写 body。",
+    "test_ids": ["SEC-17", "SEC-21"],
+    "verification": "安全版 2/2；当前/历史 .env=0，密钥命中=0，日志 canary 与密钥均未出现。",
+    "residual": "本地 .env 文件仍依赖操作系统账号权限；本机有文件读权限的进程仍可读取。",
+    "improvement": "改用系统凭据库/受控环境变量托管；定期轮换密钥并保留扫描记录；在提交前钩子中执行密钥扫描。"
+  },
+  {
+    "id": "P5",
+    "name": "接口与跨域访问边界",
+    "type": "新增",
+    "risk_ids": ["R03"],
+    "code_locations": "versions/secured/coach_server.py: _origin_allowed / _send / do_OPTIONS / do_POST；config.json: allowed_origins",
+    "description": "移除 Access-Control-Allow-Origin: *；未知 Origin 返回 403；只开放 POST /coach 与 GET /health；默认只监听 127.0.0.1；响应加 X-Content-Type-Options: nosniff 与 Cache-Control: no-store。",
+    "test_ids": ["SEC-13", "SEC-18"],
+    "verification": "安全版 2/2；基线 SEC-13 返回通配 CORS 和 200 预检。",
+    "residual": "本机其他进程仍可直接访问 127.0.0.1；当前没有访问令牌/多用户身份。",
+    "improvement": "增加本地共享令牌或进程级鉴权；只允许本机指定用户访问；对允许的浏览器源做配置化和审计。"
+  },
+  {
+    "id": "P6",
+    "name": "模型调用配额与超时控制",
+    "type": "新增 + 沿用",
+    "risk_ids": ["R04"],
+    "code_locations": "versions/secured/coach_server.py: _allow_model_call / ThreadingHTTPServer；config.json: rate_limit_per_minute / rate_limit_window_sec / timeout_sec",
+    "description": "在输入校验通过后、调用模型前按客户端 IP 记录时间窗；超过配额返回 429 与 Retry-After，不返回 report；保留 30s 模型超时与 fallback。",
+    "test_ids": ["SEC-14"],
+    "verification": "安全版 3 次请求状态 [200, 200, 429]；基线 [200, 200, 200]。",
+    "residual": "配额是可配置的单机 IP 窗口，未覆盖多进程并发总量；授权用户仍可消耗额度。",
+    "improvement": "增加全局令牌桶/并发上限和异常用量告警；把配额参数纳入配置审计。"
+  },
+  {
+    "id": "P7",
+    "name": "最小权限与人工确认",
+    "type": "沿用",
+    "risk_ids": ["R09"],
+    "code_locations": "versions/secured/coach_server.py: 仅 POST /coach、GET /health；exp8-lab/scripts/CoachPanelController*.cs: OnSaveClicked 中的 File.WriteAllText 与保存按钮监听",
+    "description": "服务端没有 Agent 工具执行、数据库写入或自动文件写入；唯一写入是 Unity 本地报告保存，必须由用户点击“保存报告”。未知路径/方法返回 404。",
+    "test_ids": ["SEC-18", "SEC-19"],
+    "verification": "安全版 2/2；两个控制器均只在 OnSaveClicked 中调用 File.WriteAllText。",
+    "residual": "保存按钮直接覆盖 coach_report.json，覆盖前没有二次确认；CoachScene 默认场景仍是演示控制器。",
+    "improvement": "覆盖前显示目标路径、旧内容摘要和“确认/取消”；超时或取消不写入；发布前切换主场景为 Live 控制器。"
+  },
+  {
+    "id": "P8",
+    "name": "依赖、配置与日志基线",
+    "type": "沿用 + 加强",
+    "risk_ids": ["R08"],
+    "code_locations": "exp7-lab/requirements.txt；versions/secured/coach_prototype.py / coach_server.py；ProjectSettings/ProjectVersion.txt；Packages/manifest.json",
+    "description": "Python 服务仅标准库、默认回环地址、密钥只经环境变量注入；通用 500 错误不向客户端暴露异常细节；日志不写请求体；记录 Tuanjie/Packages 版本基线。",
+    "test_ids": ["SEC-20", "SEC-21"],
+    "verification": "安全版 2/2；Python 导入均标准库，默认绑定 127.0.0.1，Tuanjie 2022.3.62t15，manifest 存在。",
+    "residual": "Unity 依赖只核对版本快照，未接入 CVE 漏洞库自动扫描；仓库不包含完整 Unity 工程。",
+    "improvement": "在 CI 中做依赖/密钥扫描，固定并记录 Unity 包来源；在生产机器复核 Packages 清单和日志策略。"
+  }
+]

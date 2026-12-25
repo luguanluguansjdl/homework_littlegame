@@ -1,0 +1,446 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!1 &6145043518501849086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 7
+  m_Component:
+  - component: {fileID: 8842764017882832371}
+  - component: {fileID: 2236419960378071410}
+  - component: {fileID: 2226654867259408487}
+  - component: {fileID: 2690966737645998125}
+  - component: {fileID: 4058711227128772686}
+  - component: {fileID: 1046279031577575865}
+  - component: {fileID: 9146093863487688818}
+  - component: {fileID: 52663845928096282}
+  - component: {fileID: 3489057612163271382}
+  m_Layer: 3
+  m_HasEditorInfo: 1
+  m_Name: BoxEnemy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8842764017882832371
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &2236419960378071410
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &2226654867259408487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b191df13551d8b4a9b02cd3657a21f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bodyWidth: 1.2
+  bodyHeight: 1.6
+  cornerCutX: 0.4
+  cornerCutY: 0.6
+  bodyColor: {r: 0.24, g: 0.25, b: 0.29, a: 1}
+  cornerColor: {r: 0.27, g: 0.28, b: 0.33, a: 1}
+  outlineColor: {r: 0.8, g: 0.82, b: 0.86, a: 1}
+  outlineWidth: 0.026
+  armColor: {r: 0.62, g: 0.64, b: 0.7, a: 1}
+  surfaceStrength: 1
+  materialTexture: {fileID: 0}
+  materialWorldSize: 1
+  materialTextureStrength: 1
+  materialTextureOffset: {x: 0, y: 0}
+  materialTextureRotation: 0
+  deployDistance: 0.55
+  deployTime: 0.28
+  startDeployed: 0
+  armWidth: 0.045
+  showCoreDecoration: 1
+  coreDiameterRatio: 0.46
+  coreColor: {r: 0.15, g: 0.17, b: 0.22, a: 1}
+  coreBeadColor: {r: 0.62, g: 0.64, b: 0.7, a: 1}
+  coreSpinSpeed: 45
+  coreStartAngle: 0
+  coreBeadOrbit: 0.36
+  coreBeadSize: 0.2
+  idleAnimation: 1
+  bodyBreath: 0.006
+  limbBob: 0.006
+  sortingOrder: 12
+  pixelsPerUnit: 200
+  autoColliders: 1
+  limbCollidersAreTriggers: 0
+  useGravity: 1
+  gravity: 30
+  maxFallSpeed: 20
+  standOnGround: 1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1
+  groundY: -0.8
+  walking: 0
+  walkDirection: 1
+  stepDistance: 0.75
+  footLiftHeight: 0.2
+  footStepTime: 0.15
+  bodyStepTime: 0.18
+  pauseBetweenPhases: 0.12
+  autoAdvance: 1
+--- !u!114 &2690966737645998125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34c654f5f55a140418785490f54d7eb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  testKey: 32
+  playbackSpeed: 1
+  logTimeline: 1
+  bodyLeanAngle: -35
+  bodyLeanAnticipation: 0.35
+  frontFootAnticipation: {x: 0.2, y: 0.1}
+  frontFootThrust: {x: -1.12, y: -0.8}
+  frontHandCharge: {x: 0.4, y: 0.4}
+  backHandLean: {x: 0.7, y: -0.1}
+  frontHandArm: -1
+  backHandArm: -1
+  frontFootArm: -1
+  backFootArm: -1
+  frontHandRotation: -110
+  backHandRotation: -10
+  frontFootRotation: 90
+  backFootRotation: 0
+  pinBackFoot: 1
+  anticipationTime: 0.4
+  strikeTime: 0.08
+  holdTime: 0.24
+  thrustTrail: 1
+  thrustHeadColor: {r: 1, g: 0.97, b: 0.9, a: 1}
+  thrustTailColor: {r: 0.42, g: 0.7, b: 1, a: 1}
+  thrustHaloColor: {r: 0.35, g: 0.63, b: 1, a: 1}
+  thrustCoreWidth: 0.16
+  thrustHaloWidth: 0.62
+  thrustCoreGlow: 1.8
+  thrustHaloGlow: 0.6
+  thrustFadeTime: 0.22
+  thrustSampleStep: 0.02
+  thrustSortingOffset: 8
+  chopTime: 0.2
+  landPause: 0.02
+  slamTime: 0.12
+  finishHold: 0.24
+  recoverTime: 0.3
+  autoRecover: 1
+  impactDip: 0.02
+  footForward: 1.9
+  footLift: 0
+  footTilt: 0
+  landLean: 20
+  landBody: {x: -0.15, y: -0.1}
+  windupFrontHand: {x: 0.4, y: 0.4}
+  landBackHand: {x: 0.7, y: -0.1}
+  landBackHandRot: -10
+  landBackFootPhi: 4
+  rootAdvance: 0.7
+  hopHeight: 0.28
+  slamLean: 46
+  slamBody: {x: -0.75, y: 0}
+  slamForward: 2.5
+  slamDepth: 0
+  alignSlamWithArm: 1
+  slamTipDir: 240
+  slamWrist: 0
+  slamBackHand: {x: -0.3, y: 0.4}
+  slamBackHandRot: 30
+  releaseBackFoot: 1
+  releaseBackFootOffset: {x: 0.22, y: 0.02}
+  releaseBackFootRot: 0
+  slamBackFootPhi: 10
+  slashDamage: 10
+  slashInnerRadius: 0
+  slashReachBonus: 0.1
+  slashFan: 1
+  slashTailColor: {r: 0.42, g: 0.7, b: 1, a: 1}
+  slashHeadColor: {r: 1, g: 0.97, b: 0.9, a: 1}
+  slashFanWidth: 0.8
+  slashFanWidthCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.709896
+      outSlope: 3.709896
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.125
+      value: 0.463737
+      inSlope: 3.031433
+      outSlope: 3.031433
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.25
+      value: 0.7578583
+      inSlope: 1.8995533
+      outSlope: 1.8995533
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.375
+      value: 0.93862534
+      inSlope: 0.9685669
+      outSlope: 0.9685669
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.625
+      value: 0.93862534
+      inSlope: -0.9685669
+      outSlope: -0.9685669
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.75
+      value: 0.7578583
+      inSlope: -1.899554
+      outSlope: -1.899554
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.875
+      value: 0.46373683
+      inSlope: -3.031433
+      outSlope: -3.031433
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -3.7098947
+      outSlope: -3.7098947
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  slashFanSegments: 24
+  slashFanLook:
+    glow: 1.25
+    noiseStrength: 1
+    noiseScale: 1
+    seed: 12
+    randomSeed: 1
+    noiseSpeed: 0
+    edgePow: 2.2
+    edgeFloor: 0.25
+    holeCut: 0.45
+    mottle: 0.1
+    core: 0.15
+    lengthNoise: 0.7
+    version: 3
+  slashFadeTime: 0.25
+  slashSortingOffset: 8
+  slashTrail: 1
+  slashHaloColor: {r: 0.35, g: 0.63, b: 1, a: 1}
+  slashTrailCoreWidth: 0.28
+  slashTrailHaloWidth: 0.95
+  slashTrailCoreGlow: 1.8
+  slashTrailHaloGlow: 0.6
+  slashTrailSampleStep: 0.02
+  recoverLift: 0.09
+  attackLeft: 1
+  previewScrub: 0
+  previewProgress: 1
+  drawGizmos: 1
+--- !u!114 &4058711227128772686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d8f493301486d0418dc41004b062b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  testKey: 9
+  logTimeline: 1
+  anticipationTime: 0.5
+  crouchDepth: 0.1
+  anticipationLean: 5
+  topCornerRetract: 0.06
+  jumpHeight: 2.4
+  landingForward: 0.6
+  jumpTime: 0.45
+  spinAngle: 360
+  squareHalfSide: 0
+  squareRotation: 0
+  cornerTwist: 90
+  cornerExtraRotations: {x: 0, y: 0, z: 0, w: 0}
+  cornerResetTime: 0.3
+  collapseTime: 0.06
+  slamTime: 0.1
+  attackLeft: 1
+  target: {fileID: 0}
+  hoverTrackSpeed: 2
+  attackDamage: 10
+  jumpHitRadius: 0.75
+  previewScrub: 0
+  previewProgress: 1
+  drawGizmos: 1
+--- !u!114 &1046279031577575865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bef59eff732ab9144a4f13f1c10c0e22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack: {fileID: 0}
+--- !u!114 &9146093863487688818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 578822d9114306844bda7f365dfc0d83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack: {fileID: 0}
+--- !u!114 &52663845928096282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8af012cd20bb28f4cac0911c4a91e9a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 0}
+  autoFindTarget: 1
+  locomotionMode: 0
+  strategy:
+    decisionInterval: 0.35
+    preferredRange: 2.8
+    moveDeadzone: 0.4
+    spawnDelay: 0.2
+    repeatWeightMultiplier: 0.4
+    airHeightOffset: 1.2
+    attacks:
+    - id: slash
+      enabled: 1
+      weight: 0.55
+      minRange: 0
+      maxRange: 3.2
+      cooldown: 2
+      recoverTime: 0.35
+    - id: jump_slam
+      enabled: 1
+      weight: 0.45
+      minRange: 0
+      maxRange: 1.8
+      cooldown: 3
+      recoverTime: 0.35
+  debugLog: 0
+--- !u!114 &3489057612163271382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145043518501849086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d10dcbd1b15674b8ff003f7f9b4da9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hp: 30
+  enemyType: box_enemy
+  contactDamage: 10
+  contactDamageCooldown: 1
